@@ -1,0 +1,146 @@
+### get all movies
+GET http://localhost:777/movies/sanpiquin@gmail.com
+
+### get by ID
+GET http://localhost:777/movies/662ac2658ac64bd4796ef379
+
+### create movie
+POST http://localhost:777/movies
+Content-Type: application/json
+
+{
+    "title": "The Fellowship Of The Ring",
+    "poster": "https://m.media-amazon.com/images/I/81EBp0vOZZL.jpg"
+}
+
+### update a movie
+PATCH http://localhost:777/movies/0ed9cda0-d195-11ee-8666-18c04d1c9c8f
+Content-Type: application/json
+
+{
+    "poster": "https://m.media-amazon.com/images/M/MV5BZGMxZTdjZmYtMmE2Ni00ZTdkLWI5NTgtNjlmMjBiNzU2MmI5XkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_FMjpg_UX1000_.jpg"
+}
+
+### delete a movie
+DELETE  http://localhost:777/movies/241bf55d-b649-4109-af7c-0e6890ded3fc
+
+
+
+### get all series
+GET http://localhost:777/series/sanpiquin@gmail.com
+Content-Type: application/json
+
+### get by ID
+GET http://localhost:777/series/66758e60e6551ff2e74c5ecd/sanpiquin@gmail.com
+
+### create serie
+POST https://my-entertainment-list-api.vercel.app/series/sanpiquin@gmail.com
+Content-Type: application/json
+
+{
+    "title": "James Hoffmann: Understanding Espresso",
+    "poster": "https://i.ytimg.com/vi/aidvrssMSGo/hq720.jpg?sqp=-oaymwEXCK4FEIIDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCKDzIHYnP-bKYKlpc4veOJyhlzrA",
+    "description": "",
+    "rate": 100
+}
+
+### update serie
+PATCH http://localhost:777/series/66758deb4501154fdca549e2
+Content-Type: application/json
+
+{
+  "serie": {
+    "description": "The best fashion and relaxing youtube channel."
+  },
+  "email": "sanpiquin@gmail.com"
+
+}
+
+### delete a serie
+DELETE  http://localhost:777/series/af168cd1-0d48-47b7-a1de-68517f4bf91d
+
+
+
+### get all books
+GET http://localhost:777/books
+
+### get by ID
+GET http://localhost:777/books/662ab82c36c9a88747f73616
+
+### create book
+POST http://localhost:777/books
+Content-Type: application/json
+
+{
+    "title": "How To Make The Best Coffee At Home",
+    "poster": "https://m.media-amazon.com/images/I/81U69Tmw41L._AC_UF1000,1000_QL80_.jpg"
+}
+
+### update a movie
+PATCH https://my-entertainment-list-api.vercel.app/movies/3b79e9ae-d199-11ee-8666-18c04d1c9c8f
+Content-Type: application/json
+
+{
+    "rate": 100
+}
+
+### get books
+GET  http://localhost:777/books
+
+
+
+
+### get all animes
+GET https://my-entertainment-list-api.vercel.app/animes/sanpiquin@gmail.com
+
+### get by ID
+GET https://my-entertainment-list-api.vercel.app/animes/66813ec144171ea03b20201a/sanpiquin@gmail.com
+
+### create anime
+POST http://localhost:777/animes
+Content-Type: application/json
+
+{
+    "title": "Mashle Magic And Muscles",
+    "poster": "https://static.wikia.nocookie.net/doblaje/images/d/da/MASHLE.jpg/revision/latest?cb=20230323125818&path-prefix=es",
+    "rate": 85
+}
+
+### update anime
+PATCH http://localhost:777/animes/6630e1c8e316990698887684
+Content-Type: application/json
+
+{
+    "rate": [
+    {
+      "value": "Season 1",
+      "rate": 94
+    },
+    {
+      "value": "Season 2",
+      "rate": 94
+    },
+    {
+      "value": "Season 3",
+      "rate": 95
+    }
+  ]
+}
+
+### create anime
+POST https://my-entertainment-list-api.vercel.app/animes/sanpiquin@gmail.com
+Content-Type: application/json
+
+{
+    "title": "BARTENDER Glass of God",
+    "poster": "https://i.ytimg.com/vi/aidvrssMSGo/hq720.jpg?sqp=-oaymwEXCK4FEIIDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCKDzIHYnP-bKYKlpc4veOJyhlzrA",
+    "rate": [
+      {
+        "value": "Season 1",
+        "rate": 84,
+        "_id": "667ab9ce43ee2731e24a4004"
+      }
+    ],
+    "description": "",
+    "isFinished": false
+}
