@@ -26,7 +26,7 @@ export class BooksController {
   }
 
   create = async (req, res) => {
-    const { email } = req.body
+    const { email } = req.params
     const result = validateBook(req.body)
 
     if (result.error) return res.status(404).json({ errorMessage: result.error.issues[0].message })
