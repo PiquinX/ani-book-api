@@ -11,6 +11,7 @@ import { MoviesModel } from './models/MongoDB/movies.js'
 import { SeriesModel } from './models/MongoDB/series.js'
 import { AnimesModel } from './models/MongoDB/animes.js'
 import { UserModel } from './models/MongoDB/user.js'
+import 'dotenv/config'
 
 import { createApp } from './app.js'
 
