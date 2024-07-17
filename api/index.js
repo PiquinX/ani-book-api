@@ -20,6 +20,7 @@ import { createBooksRouter } from '../routes/books.js'
 import { createAnimesRouter } from '../routes/animes.js'
 import { createUserRouter } from '../routes/user.js'
 import connectToDB from '../models/MongoDB/DB connection.js'
+import 'dotenv/config'
 
 const app = express()
 
