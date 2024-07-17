@@ -1,6 +1,6 @@
 import mongoose from "mongoose"
 
-const DB = process.env.MONGO_URI || 'mongodb+srv://sanpiquin:PianoProteico6205@myentertainmentlist.xkk6noc.mongodb.net/?retryWrites=true&w=majority&appName=MyEntertainmentList'
+const DB = process.env.MONGO_URI || 'mongodb+srv://sanpiquin:PianoProteico6205@myentertainmentlist.xkk6noc.mongodb.net/MyEntertainmentList'
 
 export default async function connectToDB() {
   try {
