@@ -47,6 +47,23 @@ export class AnimesModel {
     return anime
   }
 
+  static async addList ({ input, email }) {
+    try {
+      await User.updateOne({ email }, { $push: { 
+        animes: { $each: input }
+      }})
+
+    } catch (e) {
+      return { error: 'Error trying to add the anime list' }
+    }
+
+    const newUser = await User.findOne({ email })
+
+    return newUser.animes
+  }
+
+      
+
   static async delete ({ id, email }) {
     let deletedAnime
     try {

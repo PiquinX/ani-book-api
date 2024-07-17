@@ -13,9 +13,22 @@ const animeSchema = z.object({
   isFinished: z.boolean()
 })
 
+const animeListSchema = z.array(z.object({
+  title: z.string(),
+  poster: z.string().url(),
+  rate: z.array(rate),
+  description: z.string(),
+  isFinished: z.boolean(),
+  createdAt: z.string() 
+}).partial())
+
 // * To create a anime
 export const validateAnime = (object) => {
   return animeSchema.safeParse(object)
+}
+
+export const validateAnimeList = (value) => {
+  return animeListSchema.safeParse(value)
 }
 
 // ? To modify the anime

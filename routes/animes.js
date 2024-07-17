@@ -12,6 +12,8 @@ export function createAnimesRouter ({ animesModel }) {
 
   AnimesRouter.post('/:email', animesController.create)
 
+  AnimesRouter.post('/add-list/:email', animesController.addList)
+
   AnimesRouter.delete('/:id', animesController.delete)
 
   AnimesRouter.patch('/:id', animesController.update)

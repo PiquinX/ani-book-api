@@ -7,17 +7,20 @@ export const animeSchema = new mongoose.Schema({
   },
   poster: {
     type: String,
-    required: true
+    required: false
   },
   createdAt: {
-    type: Date,
+    type: String,
     immutable: true,
     default: () => Date.now()
   },
-  rate: [{
-    value: String,
-    rate: Number
-  }],
+  rate: {
+    type: [{
+      value: String,
+      rate: Number
+    }],
+    default: [{ value: 'season 1', rate: 0 }]
+  },
   description: {
     type: String,
     default: ''

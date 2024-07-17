@@ -1,4 +1,4 @@
-import { validatePartialAnime, validateAnime } from '../schemas/anime.js'
+import { validatePartialAnime, validateAnime, validateAnimeList } from '../schemas/anime.js'
 
 export class AnimesController {
   constructor ({ animesModel }) {
@@ -42,6 +42,23 @@ export class AnimesController {
     return res.status(201).send(newAnimes)
   }
 
+  addList = async (req, res) => {
+    const { email } = req.params
+    const result = validateAnimeList(req.body)
+
+    if (result.error) return res.status(404).send({ errorMessage: result.error.errorMessage })
+
+    const newAnimes = await this.animesModel.addList({ input: result.data, email })
+
+    if (newAnimes?.error) {
+      return res.status(404).send({
+        errorMessage: newAnimes.error
+      })
+    }
+
+    return res.status(201).send(newAnimes)
+  }
+
   delete = async (req, res) => {
     const { id } = req.params
     const { email } = req.body
@@ -68,7 +85,7 @@ export class AnimesController {
 
     if (updatedAnime === false) {
       return res.status(404).json({
-        errorMessage: 'error 404, Anime not found'
+        errorMessage: 'Error 404, Anime not found'
       })
     }
 

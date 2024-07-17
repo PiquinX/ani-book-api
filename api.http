@@ -144,3 +144,18 @@ Content-Type: application/json
     "description": "",
     "isFinished": false
 }
+
+### add anime list
+POST http://localhost:777/animes/add-list/sanpiquin@gmail.com
+Content-Type: application/json
+
+[
+  {
+    "title": "How Heavy Are the Dumbbells You Lift?",
+    "createdAt": "2022"
+  },
+  {
+    "title": "Horimiya",
+    "createdAt": "2022"
+  }
+]
