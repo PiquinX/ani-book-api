@@ -12,7 +12,7 @@ export const animeSchema = new mongoose.Schema({
   createdAt: {
     type: String,
     immutable: true,
-    default: () => Date.now()
+    default: () => new Date(Date.now()).toString()
   },
   rate: {
     type: [{
