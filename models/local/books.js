@@ -27,7 +27,7 @@ export class BooksModel {
   }
 
   static async delete ({ id }) {
-    const bookIndex = books.findIndex(movie => movie.id === id)
+    const bookIndex = books.findIndex(book => book.id === id)
 
     if (bookIndex === -1) return false
 

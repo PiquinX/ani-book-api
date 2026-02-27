@@ -97,7 +97,7 @@ GET https://my-entertainment-list-api.vercel.app/animes/sanpiquin@gmail.com
 GET https://my-entertainment-list-api.vercel.app/animes/66813ec144171ea03b20201a/sanpiquin@gmail.com
 
 ### create anime
-POST http://localhost:777/animes
+POST https://my-entertainment-list-api.vercel.app/animes/santipiquin123@gmail.com
 Content-Type: application/json
 
 {
@@ -128,7 +128,7 @@ Content-Type: application/json
 }
 
 ### create anime
-POST https://my-entertainment-list-api.vercel.app/animes/sanpiquin@gmail.com
+POST https://my-entertainment-list-api.vercel.app/animes/santipiquin123@gmail.com
 Content-Type: application/json
 
 {
@@ -146,7 +146,7 @@ Content-Type: application/json
 }
 
 ### add anime list
-POST http://localhost:777/animes/add-list/sanpiquin@gmail.com
+POST https://my-entertainment-list-api.vercel.app/animes/add-list/santipiquin123@gmail.com
 Content-Type: application/json
 
 [
@@ -159,3 +159,14 @@ Content-Type: application/json
     "createdAt": "2022"
   }
 ]
+
+### delete from list
+DELETE https://my-entertainment-list-api.vercel.app/books/699f22052ee9e76086c2d2d1
+Content-Type: application/json
+
+{
+  "email": "santipiquin123@gmail.com"
+}
+
+### get by ID
+GET https://my-entertainment-list-api.vercel.app/books/699f22052ee9e76086c2d2d1/santipiquin123@gmail.com

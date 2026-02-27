@@ -1,13 +1,13 @@
 import { User } from './schemas/user.js'
 
 export class AnimesModel {
-  static async getAll (email) {
+  static async getAll(email) {
     const user = await User.findOne({ email: email })
 
     return user.animes
   }
 
-  static async getByID ({ id, email }) {
+  static async getByID({ id, email }) {
     try {
       const user = await User.findOne({ email: email })
 
@@ -19,7 +19,7 @@ export class AnimesModel {
     }
   }
 
-  static async create ({ input, email }) {
+  static async create({ input, email }) {
     const user = await User.findOne({ email: email })
 
     if (user.animes.findIndex(
@@ -30,11 +30,13 @@ export class AnimesModel {
     ) !== -1) return { error: 'The anime you are tryng to create already exists' }
 
     try {
-      await User.updateOne({ email }, { $push: { 
-        animes: {
-          ...input
+      await User.updateOne({ email }, {
+        $push: {
+          animes: {
+            ...input
+          }
         }
-      }})
+      })
 
     } catch (e) {
       return { error: 'Error trying to create the anime' }
@@ -47,11 +49,13 @@ export class AnimesModel {
     return anime
   }
 
-  static async addList ({ input, email }) {
+  static async addList({ input, email }) {
     try {
-      await User.updateOne({ email }, { $push: { 
-        animes: { $each: input }
-      }})
+      await User.updateOne({ email }, {
+        $push: {
+          animes: { $each: input }
+        }
+      })
 
     } catch (e) {
       return { error: 'Error trying to add the anime list' }
@@ -62,16 +66,19 @@ export class AnimesModel {
     return newUser.animes
   }
 
-      
 
-  static async delete ({ id, email }) {
+
+  static async delete({ id, email }) {
     let deletedAnime
     try {
 
-      deletedAnime = await User.findOne({ email: email }).id(id)
+      const user = await User.findOne({ email: email })
+      deletedAnime = user ? user.animes.id(id) : null
+
+      if (!deletedAnime) return false
 
       await User.updateOne({ email: email }, {
-        $pull :{
+        $pull: {
           animes: { _id: id }
         }
       })
@@ -82,7 +89,7 @@ export class AnimesModel {
     return deletedAnime
   }
 
-  static async update ({ id, input, email }) {
+  static async update({ id, input, email }) {
     let updatedAnime
     try {
       const user = await User.findOne({ email: email })
@@ -97,7 +104,7 @@ export class AnimesModel {
         ...user.animes[animeToUpdateIndex]._doc,
         ...input
       }
-      
+
       user.animes[animeToUpdateIndex] = updatedAnime
 
       await user.save()

@@ -1,13 +1,13 @@
 import { User } from './schemas/user.js'
 
 export class SeriesModel {
-  static async getAll (email) {
+  static async getAll(email) {
     const user = await User.findOne({ email: email })
 
     return user.series
   }
 
-  static async getByID ({ id, email }) {
+  static async getByID({ id, email }) {
     try {
       const user = await User.findOne({ email: email })
 
@@ -20,7 +20,7 @@ export class SeriesModel {
     }
   }
 
-  static async create ({ input, email }) {
+  static async create({ input, email }) {
     const {
       rate,
       title,
@@ -37,13 +37,15 @@ export class SeriesModel {
     ) !== -1) return { error: 'The serie you are tryng to create already exists' }
 
     try {
-      await User.updateOne({ email }, { $push: { 
-        series: {
-          rate,
-          title,
-          poster
+      await User.updateOne({ email }, {
+        $push: {
+          series: {
+            rate,
+            title,
+            poster
+          }
         }
-      }})
+      })
 
     } catch (e) {
       return { error: 'Error trying to create the Serie' }
@@ -57,14 +59,17 @@ export class SeriesModel {
     return serie
   }
 
-  static async delete ({ id, email }) {
+  static async delete({ id, email }) {
     let deletedSerie
     try {
 
-      deletedSerie = await User.findOne({ email: email }).id(id)
+      const user = await User.findOne({ email: email })
+      deletedSerie = user ? user.series.id(id) : null
+
+      if (!deletedSerie) return false
 
       await User.updateOne({ email: email }, {
-        $pull :{
+        $pull: {
           series: { _id: id }
         }
       })
@@ -75,7 +80,7 @@ export class SeriesModel {
     return deletedSerie
   }
 
-  static async update ({ id, input, email }) {
+  static async update({ id, input, email }) {
     let updatedSerie
     try {
       const user = await User.findOne({ email: email })
@@ -88,7 +93,7 @@ export class SeriesModel {
         ...user.series[serieToUpdateIndex]._doc,
         ...input
       }
-      
+
       user.series[serieToUpdateIndex] = updatedSerie
 
       await user.save()

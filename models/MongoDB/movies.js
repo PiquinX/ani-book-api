@@ -1,13 +1,13 @@
 import { User } from './schemas/user.js'
 
 export class MoviesModel {
-  static async getAll (email) {
+  static async getAll(email) {
     const user = await User.findOne({ email: email })
 
     return user.movies
   }
 
-  static async getByID ({ id, email }) {
+  static async getByID({ id, email }) {
     try {
       const user = await User.findOne({ email: email })
 
@@ -19,7 +19,7 @@ export class MoviesModel {
     }
   }
 
-  static async create ({ input, email }) {
+  static async create({ input, email }) {
     const {
       rate,
       title,
@@ -36,13 +36,15 @@ export class MoviesModel {
     ) !== -1) return { error: 'The movie you are tryng to create already exists' }
 
     try {
-      await User.updateOne({ email }, { $push: { 
-        movies: {
-          rate,
-          title,
-          poster
+      await User.updateOne({ email }, {
+        $push: {
+          movies: {
+            rate,
+            title,
+            poster
+          }
         }
-      }})
+      })
 
     } catch (e) {
       return { error: 'Error trying to create the movie' }
@@ -56,14 +58,17 @@ export class MoviesModel {
     return movie
   }
 
-  static async delete ({ id, email }) {
+  static async delete({ id, email }) {
     let deletedMovie
     try {
 
-      deletedMovie = await User.findOne({ email: email }).id(id)
+      const user = await User.findOne({ email: email })
+      deletedMovie = user ? user.movies.id(id) : null
+
+      if (!deletedMovie) return false
 
       await User.updateOne({ email: email }, {
-        $pull :{
+        $pull: {
           movies: { _id: id }
         }
       })
@@ -74,7 +79,7 @@ export class MoviesModel {
     return deletedMovie
   }
 
-  static async update ({ id, input, email }) {
+  static async update({ id, input, email }) {
     let updatedMovie
     try {
       const user = await User.findOne({ email: email })
@@ -87,7 +92,7 @@ export class MoviesModel {
         ...user.movies[movieToUpdateIndex]._doc,
         ...input
       }
-      
+
       user.movies[movieToUpdateIndex] = updatedMovie
 
       await user.save()

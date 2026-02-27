@@ -1,14 +1,14 @@
 import { User } from './schemas/user.js'
 
 export class BooksModel {
-  static async getAll (email) {
+  static async getAll(email) {
     const user = await User.findOne({ email: email })
     console.log(user.books)
 
     return user.books
   }
 
-  static async getByID ({ id, email }) {
+  static async getByID({ id, email }) {
     try {
       const user = await User.findOne({ email: email })
 
@@ -21,7 +21,7 @@ export class BooksModel {
     }
   }
 
-  static async create ({ input, email }) {
+  static async create({ input, email }) {
     const {
       rate,
       title,
@@ -38,13 +38,15 @@ export class BooksModel {
     ) !== -1) return { error: 'The book you are tryng to create already exists' }
 
     try {
-      await User.updateOne({ email }, { $push: { 
-        books: {
-          rate,
-          title,
-          poster
+      await User.updateOne({ email }, {
+        $push: {
+          books: {
+            rate,
+            title,
+            poster
+          }
         }
-      }})
+      })
 
     } catch (e) {
       return { error: 'Error trying to create the book' }
@@ -58,14 +60,17 @@ export class BooksModel {
     return book
   }
 
-  static async delete ({ id, email }) {
+  static async delete({ id, email }) {
     let deletedBook
     try {
 
-      deletedBook = await User.findOne({ email: email }).id(id)
+      const user = await User.findOne({ email: email })
+      deletedBook = user ? user.books.id(id) : null
+
+      if (!deletedBook) return false
 
       await User.updateOne({ email: email }, {
-        $pull :{
+        $pull: {
           books: { _id: id }
         }
       })
@@ -76,7 +81,7 @@ export class BooksModel {
     return deletedBook
   }
 
-  static async update ({ id, input, email }) {
+  static async update({ id, input, email }) {
     let updatedBook
     try {
       const user = await User.findOne({ email: email })
@@ -89,7 +94,7 @@ export class BooksModel {
         ...user.books[bookToUpdateIndex]._doc,
         ...input
       }
-      
+
       user.books[bookToUpdateIndex] = updatedBook
 
       await user.save()

@@ -1,8 +1,0 @@
-- ✔️ add description to everything
-- ✔️ add the value finished to animes
-- ✔️ make the rate an array to rate by season/movie in animes.
-- ✔️ solve the title problem in the show animes/movies/series/books
-- add a games db and an api in Next.js(to learn how to do it)
-- add the possibility to add a new game
-- add the possibility to edit a game
-- create a filter for animes/movies/series/books
