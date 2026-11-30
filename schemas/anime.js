@@ -10,7 +10,9 @@ const animeSchema = z.object({
   poster: z.string().url(),
   rate: z.array(rate),
   description: z.string(),
-  isFinished: z.boolean()
+  isFinished: z.boolean(),
+  isWatched: z.boolean().optional(),
+  watchedAt: z.array(z.string()).optional()
 })
 
 const animeListSchema = z.array(z.object({
@@ -19,6 +21,8 @@ const animeListSchema = z.array(z.object({
   rate: z.array(rate),
   description: z.string(),
   isFinished: z.boolean(),
+  isWatched: z.boolean(),
+  watchedAt: z.array(z.string()),
   createdAt: z.string() 
 }).partial())
 

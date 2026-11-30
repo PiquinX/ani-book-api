@@ -4,7 +4,8 @@ const bookSchema = z.object({
   title: z.string(),
   poster: z.string().url(),
   rate: z.number().gt(0).lte(100),
-  description: z.string()
+  description: z.string(),
+  readAt: z.array(z.string()).optional()
 })
 
 // * To create a book

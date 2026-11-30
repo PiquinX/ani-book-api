@@ -41,9 +41,7 @@ export class BooksModel {
       await User.updateOne({ email }, {
         $push: {
           books: {
-            rate,
-            title,
-            poster
+            ...input
           }
         }
       })

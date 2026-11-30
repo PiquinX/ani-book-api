@@ -18,6 +18,10 @@ const bookSchema = new mongoose.Schema({
   description: {
     type: String,
     default: ''
+  },
+  readAt: {
+    type: [String],
+    default: []
   }
 })
 

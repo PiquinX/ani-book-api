@@ -29,6 +29,14 @@ export const animeSchema = new mongoose.Schema({
     type: Boolean,
     required: true,
     default: false
+  },
+  isWatched: {
+    type: Boolean,
+    default: false
+  },
+  watchedAt: {
+    type: [String],
+    default: []
   }
 })
 
