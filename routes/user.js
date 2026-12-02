@@ -7,6 +7,8 @@ export function createUserRouter ({ userModel }) {
   const userController = new UserController({ userModel })
 
   UserRouter.post('', userController.login)
+  UserRouter.get('/settings/:email', userController.getSettings)
+  UserRouter.patch('/settings/:email', userController.updateSettings)
 
   return UserRouter
 }
